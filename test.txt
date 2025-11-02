@@ -1,0 +1,15 @@
+# Тестування Частини 2
+# (Припустимо, у вас є файл test_image.jpeg в теці)
+# Якщо немає, спочатку скачай будь-яку jpeg картинку і назви її так.
+
+# 1. PUT: Завантажуємо картинку в кеш для коду 404
+curl -v -X PUT http://localhost:8080/404 -T ./test_image.jpeg
+
+# 2. GET: Отримуємо цю картинку з кешу
+curl -v -X GET http://localhost:8080/404 -o 404_from_cache.jpeg
+
+# 3. DELETE: Видаляємо картинку з кешу
+curl -v -X DELETE http://localhost:8080/404
+
+# 4. GET (fail): Перевіряємо, що її немає (має бути 404)
+curl -v -X GET http://localhost:8080/404
